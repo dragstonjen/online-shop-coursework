@@ -208,3 +208,12 @@ th { background: linear-gradient(180deg, #edf2ff, #e8eef8); }
 .stock-low { background: #fff0bd; color: #9b6500; }
 @media (max-width: 780px) { header { min-height: 190px; } .hdr-actions { flex-wrap: wrap; } nav { position: static; } }
 
+ .catalog-tools,
+ .orders-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 14px; flex-wrap: wrap; }
+ .toolbar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+ .page-size-label { display: inline-flex; align-items: center; gap: 7px; color: #475569; font-size: 12px; font-weight: 600; }
+ .page-size-label select { width: auto; min-width: 62px; padding: 6px 8px; }
+ .pagination { display: flex; align-items: center; gap: 8px; color: #475569; font-size: 12px; font-weight: 600; }
+ .page-btn { min-width: 30px; height: 30px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; color: #1e40af; font-size: 18px; line-height: 1; cursor: pointer; }
+ .page-btn:hover:not(:disabled) { background: #eff6ff; border-color: #93c5fd; }
+ .page-btn:disabled { opacity: .45; cursor: default; }

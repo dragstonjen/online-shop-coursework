@@ -189,6 +189,21 @@
           <button class="btn btn-outline" onclick="resetSearch()">Скинути</button>
         </div>
 
+        <div class="catalog-tools">
+          <div class="toolbar-actions">
+            <button class="btn btn-outline" onclick="exportCatalogCsv()">Експорт каталогу CSV</button>
+            <label class="page-size-label">Показувати
+              <select id="catalogPageSize" onchange="changeCatalogPageSize(this.value)">
+                <option value="12" selected>12</option>
+                <option value="24">24</option>
+                <option value="48">48</option>
+              </select>
+              позицій
+            </label>
+          </div>
+          <div class="pagination" id="catalogPagination"></div>
+        </div>
+
         <table id="catalogTbl">
           <thead>
             <tr>
@@ -362,6 +377,20 @@
           <button class="btn btn-teal" onclick="createOrder()">+ Оформити замовлення</button>
         </div>
 
+        <div class="orders-tools">
+          <label class="page-size-label">Фільтр статусу
+            <select id="orderStatusFilter" onchange="loadOrdersAndReviews()">
+              <option value="">Усі замовлення</option>
+              <option>Нове</option>
+              <option>Оплачено</option>
+              <option>Відправлено</option>
+              <option>Виконано</option>
+              <option>Скасовано</option>
+            </select>
+          </label>
+          <button class="btn btn-outline" onclick="exportOrdersCsv()">Експорт замовлень CSV</button>
+        </div>
+
         <table id="ordersTbl">
           <thead>
             <tr>
@@ -418,6 +447,10 @@
 
   <script>
     let cachedProducts = [];
+    let currentSearchItems = [];
+    let catalogPage = 1;
+    let catalogPageSize = 12;
+    let cachedOrders = [];
     const ORDER_STATUSES = ['Нове', 'Оплачено', 'Відправлено', 'Виконано', 'Скасовано'];
 
     function switchTab(name) {
@@ -494,8 +527,16 @@
       if (inStock) params.set('inStockOnly', 'true');
 
       const items = await fetch('/api/queries/search-products?' + params.toString()).then(r => r.json());
+      currentSearchItems = items;
+      catalogPage = 1;
       document.getElementById('searchCountBadge').textContent = `Знайдено позицій: ${items.length} · EF Core LINQ`;
-      document.querySelector('#catalogTbl tbody').innerHTML = items.map(p => `
+      renderCatalogPage();
+    }
+
+    function renderCatalogPage() {
+      const start = (catalogPage - 1) * catalogPageSize;
+      const pageItems = currentSearchItems.slice(start, start + catalogPageSize);
+      document.querySelector('#catalogTbl tbody').innerHTML = pageItems.map(p => `
         <tr>
           <td>${p.productId}</td>
           <td><span class="sku-code">${p.sku}</span></td>
@@ -510,6 +551,40 @@
           <td>${p.warrantyMonths} міс.</td>
           <td><span class="rating-pill">${p.avgRating ? '★ ' + p.avgRating : '—'}</span></td>
         </tr>`).join('');
+      const pageCount = Math.max(1, Math.ceil(currentSearchItems.length / catalogPageSize));
+      document.getElementById('catalogPagination').innerHTML = pageCount <= 1 ? '' : `
+        <button class="page-btn" ${catalogPage === 1 ? 'disabled' : ''} onclick="changeCatalogPage(${catalogPage - 1})">‹</button>
+        <span>Сторінка ${catalogPage} з ${pageCount}</span>
+        <button class="page-btn" ${catalogPage === pageCount ? 'disabled' : ''} onclick="changeCatalogPage(${catalogPage + 1})">›</button>`;
+    }
+
+    function changeCatalogPage(page) {
+      const pageCount = Math.max(1, Math.ceil(currentSearchItems.length / catalogPageSize));
+      catalogPage = Math.min(Math.max(1, page), pageCount);
+      renderCatalogPage();
+    }
+
+    function changeCatalogPageSize(value) {
+      catalogPageSize = Number(value) || 12;
+      catalogPage = 1;
+      renderCatalogPage();
+    }
+
+    function downloadCsv(filename, rows) {
+      const csv = rows.map(row => row.map(value => `"${String(value ?? '').replaceAll('"', '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function exportCatalogCsv() {
+      downloadCsv('catalog.csv', [
+        ['ID', 'SKU', 'Назва', 'Категорія', 'Бренд', 'Ціна, грн', 'Залишок', 'Гарантія, міс.'],
+        ...currentSearchItems.map(p => [p.productId, p.sku, p.productName, p.categoryName, p.brandName, p.unitPrice, p.stockQuantity, p.warrantyMonths])
+      ]);
     }
 
     function resetSearch() {
@@ -711,7 +786,11 @@
         fetch('/api/reviews').then(r => r.json())
       ]);
 
-      document.querySelector('#ordersTbl tbody').innerHTML = orders.map(o => {
+      cachedOrders = orders;
+      const orderStatus = document.getElementById('orderStatusFilter')?.value || '';
+      const visibleOrders = orderStatus ? orders.filter(o => o.status === orderStatus) : orders;
+
+      document.querySelector('#ordersTbl tbody').innerHTML = visibleOrders.map(o => {
         const itemsText = (o.items || []).map(i => `${i.product?.productName ?? ('Товар #' + i.productId)} ×${i.quantity}`).join('; ');
         const opts = ORDER_STATUSES.map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('');
         return `
@@ -736,6 +815,13 @@
           <td>${r.comment ?? ''}</td>
           <td>${new Date(r.createdAt).toLocaleDateString('uk-UA')}</td>
         </tr>`).join('');
+    }
+
+    function exportOrdersCsv() {
+      downloadCsv('orders.csv', [
+        ['Номер замовлення', 'Дата', 'Покупець', 'Оплата', 'Адреса доставки', 'Сума, грн', 'Статус'],
+        ...cachedOrders.map(o => [o.orderNumber, new Date(o.orderDate).toLocaleDateString('uk-UA'), o.customer?.fullName ?? '', o.paymentMethod, o.deliveryAddress, o.totalAmount, o.status])
+      ]);
     }
 
     initDashboard();
