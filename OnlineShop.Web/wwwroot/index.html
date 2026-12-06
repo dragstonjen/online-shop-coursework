@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ІС «Онлайн-магазин девайсів» - Курсова робота | Драгой Є. І., ТЦР-31</title>
+    <!-- :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --brand: #1e40af;
+      --brand-light: #dbeafe;
+      --brand2: #0f766e;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: 0.2px; }
+    header p { margin: 5px 0 0; font-size: 12.5px; opacity: 0.92; }
+    .hdr-actions { display: flex; align-items: center; gap: 10px; }
+    .db-badge { background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255,255,255,0.28); color: #e2e8f0; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .swagger-btn { background: rgba(255,255,255,0.18); color: #fff; text-decoration: none; padding: 8px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid rgba(255,255,255,0.38); white-space: nowrap; }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.03);
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    nav button.active { color: var(--brand); border-bottom-color: var(--brand); background: #f8fafc; }
+
+    main { max-width: 1320px; margin: 18px auto; padding: 0 24px 44px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .kpi {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .kpi:nth-child(2) { border-left-color: #0f766e; }
+    .kpi:nth-child(3) { border-left-color: #7c3aed; }
+    .kpi:nth-child(4) { border-left-color: #d97706; }
+    .kpi .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+    .kpi .val { font-size: 23px; font-weight: 700; color: #0f172a; margin-top: 5px; }
+    .kpi .sub { font-size: 11.5px; color: #64748b; margin-top: 3px; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .pill { background: var(--brand-light); color: var(--brand); padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .pill-teal { background: #ccfbf1; color: #0f766e; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.9fr 1.2fr 1.1fr 0.9fr 0.9fr auto auto auto;
+      gap: 9px;
+      align-items: end;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .fld label { display: block; font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+    input, select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; width: 100%; background: #fff; color: #0f172a; }
+    .chk-wrap { display: flex; align-items: center; gap: 6px; padding: 8px 6px; font-size: 12.5px; font-weight: 600; color: #334155; white-space: nowrap; }
+    .chk-wrap input { width: 15px; height: 15px; margin: 0; }
+
+    button.btn { background: var(--brand); color: #fff; border: none; padding: 8.5px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    button.btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+    button.btn-teal { background: var(--brand2); }
+    button.btn-edit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 4px 9px; font-size: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    button.btn-danger { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 9px; font-size: 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; vertical-align: middle; }
+    th { background: #f8fafc; color: #334155; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; }
+    tfoot td { background: #f1f5f9; font-weight: 700; border-top: 2px solid #cbd5e1; }
+
+    .sku-code { background: #f1f5f9; border: 1px solid #e2e8f0; padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 12px; color: #1e293b; }
+    .spec-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+    .stock-ok { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .stock-low { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+    .rating-pill { color: #b45309; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .form-actions { display: flex; gap: 8px; align-items: center; }
+
+    .status-select { padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; border: 1px solid #93c5fd; background: #eff6ff; color: #1e40af; width: auto; }
+    .order-form-bar { display: grid; grid-template-columns: 1.2fr 1.6fr 0.6fr 0.9fr 1.4fr auto; gap: 9px; align-items: end; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .review-form-bar { display: grid; grid-template-columns: 1.4fr 1.1fr 0.7fr 2fr auto; gap: 9px; align-items: end; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  </style> -->
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="topOverviewZone">
+    <header>
+      <div>
+        <h1>Інформаційна система «Онлайн-магазин електроніки та комп'ютерних девайсів»</h1>
+        <p>Курсова робота з дисципліни «Технології проектування та адміністрування БД та СД» · Варіант № 2 · Драгой Євгеній Іванович (ТЦР-31)</p>
+      </div>
+      <div class="hdr-actions">
+        <span class="db-badge">СКБД: MS SQL Server 2022 · 3NF (8 таблиць)</span>
+        <a class="swagger-btn" href="/swagger" target="_blank">REST API / Swagger UI →</a>
+      </div>
+    </header>
+
+    <nav id="mainNav">
+      <button id="tabBtn-catalog" class="active" onclick="switchTab('catalog')">1. Каталог та пошукова фільтрація</button>
+      <button id="tabBtn-crud" onclick="switchTab('crud')">2. Управління даними (CRUD сутностей)</button>
+      <button id="tabBtn-analytics" onclick="switchTab('analytics')">3. Аналітика, агрегація та PIVOT-звіти</button>
+      <button id="tabBtn-orders" onclick="switchTab('orders')">4. Замовлення та відгуки клієнтів</button>
+    </nav>
+
+    <div style="max-width:1320px;margin:18px auto 0;padding:0 24px;">
+      <div class="kpi-grid" id="kpiBar"></div>
+    </div>
+  </div>
+
+  <main style="margin-top:0;">
+    <!-- TAB 1: CATALOG & SEARCH -->
+    <section id="sec-catalog" class="section active">
+      <div class="card" id="catalogCard">
+        <h2>
+          <span>Інформаційно-пошуковий запит №1: Багатокритеріальна фільтрація каталогу девайсів</span>
+          <span class="pill" id="searchCountBadge">EF Core LINQ + SQL Server</span>
+        </h2>
+
+        <div class="filters" id="filterBarElement">
+          <div class="fld">
+            <label for="fKeyword">Ключове слово або артикул SKU</label>
+            <input id="fKeyword" placeholder="Напр. MacBook, Router, LPT-APL..." />
+          </div>
+          <div class="fld">
+            <label for="fCategory">Товарна категорія</label>
+            <select id="fCategory"><option value="">Усі категорії</option></select>
+          </div>
+          <div class="fld">
+            <label for="fBrand">Бренд виробника</label>
+            <select id="fBrand"><option value="">Усі бренди</option></select>
+          </div>
+          <div class="fld">
+            <label for="fMinPrice">Мін. ціна, грн</label>
+            <input id="fMinPrice" type="number" placeholder="Від 0" />
+          </div>
+          <div class="fld">
+            <label for="fMaxPrice">Макс. ціна, грн</label>
+            <input id="fMaxPrice" type="number" placeholder="До 150000" />
+          </div>
+          <label class="chk-wrap"><input id="fInStock" type="checkbox" checked /> В наявності</label>
+          <button class="btn" onclick="runSearch()">Знайти товари</button>
+          <button class="btn btn-outline" onclick="resetSearch()">Скинути</button>
+        </div>
+
+        <table id="catalogTbl">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Артикул SKU</th>
+              <th>Назва моделі та характеристики (ProductSpecs)</th>
+              <th>Категорія</th>
+              <th>Бренд</th>
+              <th>Ціна, грн</th>
+              <th>Складський залишок</th>
+              <th>Гарантія</th>
+              <th>Оцінка</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: CRUD -->
+    <section id="sec-crud" class="section">
+      <div class="grid-2" id="crudFormsElement">
+        <div class="card" style="margin-bottom:0;">
+          <h2>
+            <span id="prodFormTitle">Форма створення / редагування товару (dbo.Products)</span>
+            <span class="pill pill-teal">POST / PUT / DELETE</span>
+          </h2>
+          <input id="pEditId" type="hidden" value="" />
+          <div class="form-grid">
+            <div class="fld"><label>Складський артикул (SKU)</label><input id="pSku" value="MON-ASU-012" /></div>
+            <div class="fld"><label>Комерційна назва девайсу</label><input id="pName" value="ASUS ProArt Display PA279CRV 4K" /></div>
+            <div class="fld"><label>Категорія каталогу (FK CategoryID)</label><select id="pCat"></select></div>
+            <div class="fld"><label>Бренд виробника (FK BrandID)</label><select id="pBrand"></select></div>
+            <div class="fld"><label>Роздрібна ціна, грн (DECIMAL)</label><input id="pPrice" type="number" value="23999" /></div>
+            <div class="fld"><label>Залишок на складі, од. / Гарантія, міс.</label>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input id="pStock" type="number" value="14" title="Залишок" />
+                <input id="pWarranty" type="number" value="36" title="Гарантія, міс." />
+              </div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-teal" id="btnSaveProd" onclick="saveProduct()">+ Зберегти товар у БД</button>
+            <button class="btn btn-outline" onclick="resetProdForm()">Очистити форму</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <h2>
+            <span>Реєстрація покупця (dbo.Customers)</span>
+            <span class="pill">CHECK Email &amp; +380</span>
+          </h2>
+          <div class="form-grid">
+            <div class="fld" style="grid-column:span 2;"><label>Прізвище, ім'я та по батькові клієнта</label><input id="cName" value="Лисенко Марина Олександрівна" /></div>
+            <div class="fld"><label>Електронна пошта (UNIQUE)</label><input id="cEmail" value="m.lysenko@ukr.net" /></div>
+            <div class="fld"><label>Телефон (+380XXXXXXXXX)</label><input id="cPhone" value="+380679998877" /></div>
+            <div class="fld" style="grid-column:span 2;"><label>Місто доставки</label><input id="cCity" value="Івано-Франківськ" /></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" onclick="createCustomer()">+ Зареєструвати клієнта</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="crudTableElement" style="margin-top:18px;">
+        <h2>
+          <span>Адміністративний реєстр товарів (таблиця dbo.Products)</span>
+          <span class="pill">Інлайн-редагування та каскадне видалення</span>
+        </h2>
+        <table id="crudProductsTbl">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>SKU</th>
+              <th>Назва девайсу</th>
+              <th>Категорія</th>
+              <th>Бренд</th>
+              <th>Ціна, грн</th>
+              <th>Залишок</th>
+              <th>Гарантія</th>
+              <th>Операції CRUD</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS & PIVOT -->
+    <section id="sec-analytics" class="section">
+      <div class="card" id="pivotElement">
+        <h2>
+          <span>Запит №3 (PIVOT): Перехресна зведена матриця виручки за містами та способами оплати</span>
+          <span class="pill">GROUP BY + Умовна агрегація CASE/SUM</span>
+        </h2>
+        <table id="pivotTbl">
+          <thead>
+            <tr>
+              <th>Місто клієнта</th>
+              <th>Кількість замовлень</th>
+              <th>Картка, грн</th>
+              <th>Післяплата, грн</th>
+              <th>Безготівковий, грн</th>
+              <th>Разом виручка, грн</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div id="analyticsWidgetsElement">
+        <div class="grid-equal">
+          <div class="card">
+            <h2><span>Запит №2: Доходи та продажі за категоріями</span><span class="pill">SUM + AVG</span></h2>
+            <table id="catAggTbl">
+              <thead><tr><th>Категорія</th><th>Моделей</th><th>Склад</th><th>Продано</th><th>Виручка, грн</th><th>Сер. ціна</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h2><span>Запит №4: Рейтинг покупців (CLV / RFM)</span><span class="pill">Top Customers</span></h2>
+            <table id="topCustTbl">
+              <thead><tr><th>Покупець</th><th>Місто</th><th>Замовлень</th><th>Сума покупок, грн</th><th>Відгуків</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-equal">
+          <div class="card" style="margin-bottom:0;">
+            <h2><span>Запит №5: Репутація брендів за оцінками</span><span class="pill">Brand Rating</span></h2>
+            <table id="brandAggTbl">
+              <thead><tr><th>Бренд</th><th>Країна</th><th>Моделей</th><th>Продано</th><th>Сер. оцінка</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <h2><span>Запит №6: Контроль дефіцитних залишків (≤ 15 од.)</span><span class="pill">Inventory Alert</span></h2>
+            <table id="lowStockTbl">
+              <thead><tr><th>SKU</th><th>Модель девайсу</th><th>Залишок</th><th>Вартість запасу, грн</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ORDERS & REVIEWS -->
+    <section id="sec-orders" class="section">
+      <div class="card" id="ordersElement">
+        <h2>
+          <span>Оформлення замовлень та управління статусами виконання (dbo.Orders + dbo.OrderItems)</span>
+          <span class="pill pill-teal">Транзакційне збереження + Eager Loading</span>
+        </h2>
+
+        <div class="order-form-bar">
+          <div class="fld"><label>Клієнт (FK CustomerID)</label><select id="oCust"></select></div>
+          <div class="fld"><label>Товар каталогу (FK ProductID)</label><select id="oProd"></select></div>
+          <div class="fld"><label>К-сть, од.</label><input id="oQty" type="number" value="1" min="1" /></div>
+          <div class="fld"><label>Спосіб оплати</label>
+            <select id="oPay">
+              <option value="Картка">Картка</option>
+              <option value="Післяплата">Післяплата</option>
+              <option value="Безготівковий">Безготівковий</option>
+            </select>
+          </div>
+          <div class="fld"><label>Адреса доставки (Нова Пошта / кур'єр)</label><input id="oAddr" value="м. Київ, відділення Нової Пошти №25" /></div>
+          <button class="btn btn-teal" onclick="createOrder()">+ Оформити замовлення</button>
+        </div>
+
+        <table id="ordersTbl">
+          <thead>
+            <tr>
+              <th>Номер чека</th>
+              <th>Дата</th>
+              <th>Покупець</th>
+              <th>Склад замовлення (OrderItems)</th>
+              <th>Оплата</th>
+              <th>Адреса доставки</th>
+              <th>Сума, грн</th>
+              <th>Статус життєвого циклу</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="reviewsElement" style="margin-bottom:0;">
+        <h2>
+          <span>Модуль верифікованих відгуків і рейтингових оцінок товарів (dbo.Reviews)</span>
+          <span class="pill">CHECK (Rating BETWEEN 1 AND 5)</span>
+        </h2>
+
+        <div class="review-form-bar">
+          <div class="fld"><label>Оцінюваний девайс</label><select id="rProd"></select></div>
+          <div class="fld"><label>Автор відгуку</label><select id="rCust"></select></div>
+          <div class="fld"><label>Оцінка (1..5)</label>
+            <select id="rRate">
+              <option value="5">5 ★ Відмінно</option>
+              <option value="4">4 ★ Добре</option>
+              <option value="3">3 ★ Задовільно</option>
+            </select>
+          </div>
+          <div class="fld"><label>Коментар щодо досвіду експлуатації</label><input id="rComment" value="Чудова якість збірки, швидка доставка та офіційна гарантія." /></div>
+          <button class="btn" onclick="createReview()">+ Додати відгук</button>
+        </div>
+
+        <table id="reviewsTbl">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Товар</th>
+              <th>Покупець</th>
+              <th>Рейтинг</th>
+              <th>Текстовий відгук клієнта</th>
+              <th>Дата</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let cachedProducts = [];
+    const ORDER_STATUSES = ['Нове', 'Оплачено', 'Відправлено', 'Виконано', 'Скасовано'];
+
+    function switchTab(name) {
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById('tabBtn-' + name).classList.add('active');
+      document.getElementById('sec-' + name).classList.add('active');
+    }
+
+    async function initDashboard() {
+      const [kpi, cats, brands, customers, products] = await Promise.all([
+        fetch('/api/queries/dashboard-summary').then(r => r.json()),
+        fetch('/api/categories').then(r => r.json()),
+        fetch('/api/brands').then(r => r.json()),
+        fetch('/api/customers').then(r => r.json()),
+        fetch('/api/products').then(r => r.json())
+      ]);
+      cachedProducts = products;
+
+      document.getElementById('kpiBar').innerHTML = `
+        <div class="kpi">
+          <div class="label">Асортимент каталогу</div>
+          <div class="val">${kpi.totalProducts} моделей</div>
+          <div class="sub">${kpi.totalCategories} категорій · ${kpi.totalBrands} світових брендів</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Загальна виручка замовлень</div>
+          <div class="val">${kpi.totalRevenue.toLocaleString('uk-UA')} грн</div>
+          <div class="sub">Оформлено замовлень у БД: ${kpi.totalOrders}</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Вартість складських активів</div>
+          <div class="val">${kpi.totalInventoryValue.toLocaleString('uk-UA')} грн</div>
+          <div class="sub">Сумарна оцінка залишків за роздрібними цінами</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Клієнтська база та якість</div>
+          <div class="val">${kpi.totalCustomers} покупців · ★ ${kpi.avgRating}</div>
+          <div class="sub">Середній бал за верифікованими відгуками</div>
+        </div>
+      `;
+
+      const catOpts = cats.map(c => `<option value="${c.categoryId}">${c.categoryName}</option>`).join('');
+      const brandOpts = brands.map(b => `<option value="${b.brandId}">${b.brandName}</option>`).join('');
+      const custOpts = customers.map(c => `<option value="${c.customerId}">${c.fullName} (${c.city})</option>`).join('');
+      const prodOpts = products.map(p => `<option value="${p.productId}">${p.productName} (${p.unitPrice.toLocaleString('uk-UA')} грн)</option>`).join('');
+
+      document.getElementById('fCategory').innerHTML = '<option value="">Усі категорії</option>' + catOpts;
+      document.getElementById('fBrand').innerHTML = '<option value="">Усі бренди</option>' + brandOpts;
+      document.getElementById('pCat').innerHTML = catOpts;
+      document.getElementById('pBrand').innerHTML = brandOpts;
+      document.getElementById('oCust').innerHTML = custOpts;
+      document.getElementById('oProd').innerHTML = prodOpts;
+      document.getElementById('rCust').innerHTML = custOpts;
+      document.getElementById('rProd').innerHTML = prodOpts;
+
+      renderCrudProducts(products);
+      await Promise.all([runSearch(), loadAnalytics(), loadOrdersAndReviews()]);
+    }
+
+    async function runSearch() {
+      const params = new URLSearchParams();
+      const kw = document.getElementById('fKeyword').value;
+      const cat = document.getElementById('fCategory').value;
+      const br = document.getElementById('fBrand').value;
+      const minP = document.getElementById('fMinPrice').value;
+      const maxP = document.getElementById('fMaxPrice').value;
+      const inStock = document.getElementById('fInStock').checked;
+      if (kw) params.set('keyword', kw);
+      if (cat) params.set('categoryId', cat);
+      if (br) params.set('brandId', br);
+      if (minP) params.set('minPrice', minP);
+      if (maxP) params.set('maxPrice', maxP);
+      if (inStock) params.set('inStockOnly', 'true');
+
+      const items = await fetch('/api/queries/search-products?' + params.toString()).then(r => r.json());
+      document.getElementById('searchCountBadge').textContent = `Знайдено позицій: ${items.length} · EF Core LINQ`;
+      document.querySelector('#catalogTbl tbody').innerHTML = items.map(p => `
+        <tr>
+          <td>${p.productId}</td>
+          <td><span class="sku-code">${p.sku}</span></td>
+          <td>
+            <b>${p.productName}</b>
+            ${p.specsSummary ? `<div class="spec-sub">${p.specsSummary}</div>` : ''}
+          </td>
+          <td>${p.categoryName}</td>
+          <td><b>${p.brandName}</b></td>
+          <td><b>${p.unitPrice.toLocaleString('uk-UA')}</b></td>
+          <td><span class="${p.stockQuantity <= 10 ? 'stock-low' : 'stock-ok'}">${p.stockQuantity} шт.</span></td>
+          <td>${p.warrantyMonths} міс.</td>
+          <td><span class="rating-pill">${p.avgRating ? '★ ' + p.avgRating : '—'}</span></td>
+        </tr>`).join('');
+    }
+
+    function resetSearch() {
+      document.getElementById('fKeyword').value = '';
+      document.getElementById('fCategory').value = '';
+      document.getElementById('fBrand').value = '';
+      document.getElementById('fMinPrice').value = '';
+      document.getElementById('fMaxPrice').value = '';
+      document.getElementById('fInStock').checked = false;
+      runSearch();
+    }
+
+    function renderCrudProducts(items) {
+      document.querySelector('#crudProductsTbl tbody').innerHTML = items.map(p => `
+        <tr>
+          <td>${p.productId}</td>
+          <td><span class="sku-code">${p.sku}</span></td>
+          <td><b>${p.productName}</b></td>
+          <td>${p.category?.categoryName ?? ''}</td>
+          <td>${p.brand?.brandName ?? ''}</td>
+          <td><b>${p.unitPrice.toLocaleString('uk-UA')}</b></td>
+          <td>${p.stockQuantity} шт.</td>
+          <td>${p.warrantyMonths} міс.</td>
+          <td style="display:flex;gap:6px;">
+            <button class="btn-edit" onclick="editProduct(${p.productId})">Редагувати</button>
+            <button class="btn-danger" onclick="deleteProduct(${p.productId})">Видалити</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function editProduct(id) {
+      const p = cachedProducts.find(x => x.productId === id);
+      if (!p) return;
+      document.getElementById('pEditId').value = p.productId;
+      document.getElementById('pSku').value = p.sku;
+      document.getElementById('pName').value = p.productName;
+      document.getElementById('pCat').value = p.categoryId;
+      if (p.brandId) document.getElementById('pBrand').value = p.brandId;
+      document.getElementById('pPrice').value = p.unitPrice;
+      document.getElementById('pStock').value = p.stockQuantity;
+      document.getElementById('pWarranty').value = p.warrantyMonths;
+      document.getElementById('prodFormTitle').textContent = `Редагування товару #${p.productId} (PUT /api/products/${p.productId})`;
+      document.getElementById('btnSaveProd').textContent = 'Зберегти зміни (PUT)';
+    }
+
+    function resetProdForm() {
+      document.getElementById('pEditId').value = '';
+      document.getElementById('pSku').value = 'MON-ASU-012';
+      document.getElementById('pName').value = 'ASUS ProArt Display PA279CRV 4K';
+      document.getElementById('pPrice').value = '23999';
+      document.getElementById('pStock').value = '14';
+      document.getElementById('pWarranty').value = '36';
+      document.getElementById('prodFormTitle').textContent = 'Форма створення / редагування товару (dbo.Products)';
+      document.getElementById('btnSaveProd').textContent = '+ Зберегти товар у БД';
+    }
+
+    async function saveProduct() {
+      const editId = document.getElementById('pEditId').value;
+      const dto = {
+        sku: document.getElementById('pSku').value,
+        productName: document.getElementById('pName').value,
+        categoryId: parseInt(document.getElementById('pCat').value, 10),
+        brandId: parseInt(document.getElementById('pBrand').value, 10),
+        unitPrice: parseFloat(document.getElementById('pPrice').value),
+        stockQuantity: parseInt(document.getElementById('pStock').value, 10),
+        warrantyMonths: parseInt(document.getElementById('pWarranty').value, 10) || 24
+      };
+      if (editId) {
+        await fetch('/api/products/' + editId, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+      } else {
+        await fetch('/api/products', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+      }
+      resetProdForm();
+      await initDashboard();
+    }
+
+    async function deleteProduct(id) {
+      await fetch('/api/products/' + id, { method: 'DELETE' });
+      await initDashboard();
+    }
+
+    async function createCustomer() {
+      const dto = {
+        fullName: document.getElementById('cName').value,
+        email: document.getElementById('cEmail').value,
+        phone: document.getElementById('cPhone').value,
+        city: document.getElementById('cCity').value
+      };
+      await fetch('/api/customers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+      await initDashboard();
+    }
+
+    async function loadAnalytics() {
+      const [pivot, catAgg, topCust, brandAgg, lowStock] = await Promise.all([
+        fetch('/api/queries/pivot-city-payment').then(r => r.json()),
+        fetch('/api/queries/category-revenue').then(r => r.json()),
+        fetch('/api/queries/top-customers').then(r => r.json()),
+        fetch('/api/queries/brand-ratings').then(r => r.json()),
+        fetch('/api/queries/low-stock?maxStock=15').then(r => r.json())
+      ]);
+
+      document.querySelector('#pivotTbl tbody').innerHTML = pivot.map(r => `
+        <tr>
+          <td><b>${r.city}</b></td>
+          <td>${r.ordersCount}</td>
+          <td>${r.cardAmount.toLocaleString('uk-UA')}</td>
+          <td>${r.codAmount.toLocaleString('uk-UA')}</td>
+          <td>${r.bankTransferAmount.toLocaleString('uk-UA')}</td>
+          <td><b>${r.totalAmount.toLocaleString('uk-UA')}</b></td>
+        </tr>`).join('');
+
+      const sumOrders = pivot.reduce((s, r) => s + r.ordersCount, 0);
+      const sumCard = pivot.reduce((s, r) => s + r.cardAmount, 0);
+      const sumCod = pivot.reduce((s, r) => s + r.codAmount, 0);
+      const sumBank = pivot.reduce((s, r) => s + r.bankTransferAmount, 0);
+      const sumAll = pivot.reduce((s, r) => s + r.totalAmount, 0);
+      document.querySelector('#pivotTbl tfoot').innerHTML = `
+        <tr>
+          <td>УСЬОГО ПО УКРАЇНІ</td>
+          <td>${sumOrders}</td>
+          <td>${sumCard.toLocaleString('uk-UA')}</td>
+          <td>${sumCod.toLocaleString('uk-UA')}</td>
+          <td>${sumBank.toLocaleString('uk-UA')}</td>
+          <td>${sumAll.toLocaleString('uk-UA')}</td>
+        </tr>`;
+
+      document.querySelector('#catAggTbl tbody').innerHTML = catAgg.map(r => `
+        <tr>
+          <td><b>${r.categoryName}</b></td>
+          <td>${r.productsInCatalog}</td>
+          <td>${r.totalStockUnits}</td>
+          <td>${r.unitsSold}</td>
+          <td><b>${r.totalRevenue.toLocaleString('uk-UA')}</b></td>
+          <td>${r.avgCatalogPrice.toLocaleString('uk-UA')}</td>
+        </tr>`).join('');
+
+      document.querySelector('#topCustTbl tbody').innerHTML = topCust.map(c => `
+        <tr>
+          <td><b>${c.fullName}</b></td>
+          <td>${c.city}</td>
+          <td>${c.ordersCount}</td>
+          <td><b>${c.totalSpent.toLocaleString('uk-UA')}</b></td>
+          <td>${c.reviewsWritten}</td>
+        </tr>`).join('');
+
+      document.querySelector('#brandAggTbl tbody').innerHTML = brandAgg.map(b => `
+        <tr>
+          <td><b>${b.brandName}</b></td>
+          <td>${b.country}</td>
+          <td>${b.modelsCount}</td>
+          <td>${b.unitsSold}</td>
+          <td><span class="rating-pill">${b.avgRating ? '★ ' + b.avgRating : '—'}</span></td>
+        </tr>`).join('');
+
+      document.querySelector('#lowStockTbl tbody').innerHTML = lowStock.items.map(i => `
+        <tr>
+          <td><span class="sku-code">${i.sku}</span></td>
+          <td><b>${i.productName}</b></td>
+          <td><span class="stock-low">${i.stockQuantity} шт.</span></td>
+          <td>${i.inventoryValue.toLocaleString('uk-UA')}</td>
+        </tr>`).join('');
+    }
+
+    async function createOrder() {
+      const dto = {
+        customerId: parseInt(document.getElementById('oCust').value, 10),
+        productId: parseInt(document.getElementById('oProd').value, 10),
+        quantity: parseInt(document.getElementById('oQty').value, 10) || 1,
+        paymentMethod: document.getElementById('oPay').value,
+        deliveryAddress: document.getElementById('oAddr').value
+      };
+      await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+      await initDashboard();
+    }
+
+    async function changeOrderStatus(orderId, newStatus) {
+      await fetch(`/api/orders/${orderId}/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: newStatus })
+      });
+      await loadOrdersAndReviews();
+    }
+
+    async function createReview() {
+      const dto = {
+        productId: parseInt(document.getElementById('rProd').value, 10),
+        customerId: parseInt(document.getElementById('rCust').value, 10),
+        rating: parseInt(document.getElementById('rRate').value, 10),
+        comment: document.getElementById('rComment').value
+      };
+      await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dto) });
+      await initDashboard();
+    }
+
+    async function loadOrdersAndReviews() {
+      const [orders, reviews] = await Promise.all([
+        fetch('/api/orders').then(r => r.json()),
+        fetch('/api/reviews').then(r => r.json())
+      ]);
+
+      document.querySelector('#ordersTbl tbody').innerHTML = orders.map(o => {
+        const itemsText = (o.items || []).map(i => `${i.product?.productName ?? ('Товар #' + i.productId)} ×${i.quantity}`).join('; ');
+        const opts = ORDER_STATUSES.map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('');
+        return `
+          <tr>
+            <td><span class="sku-code">${o.orderNumber}</span></td>
+            <td>${new Date(o.orderDate).toLocaleDateString('uk-UA')}</td>
+            <td><b>${o.customer?.fullName ?? ''}</b></td>
+            <td style="font-size:12px;color:#334155;">${itemsText}</td>
+            <td>${o.paymentMethod}</td>
+            <td>${o.deliveryAddress}</td>
+            <td><b>${o.totalAmount.toLocaleString('uk-UA')}</b></td>
+            <td><select class="status-select" onchange="changeOrderStatus(${o.orderId}, this.value)">${opts}</select></td>
+          </tr>`;
+      }).join('');
+
+      document.querySelector('#reviewsTbl tbody').innerHTML = reviews.map(r => `
+        <tr>
+          <td>${r.reviewId}</td>
+          <td><b>${r.productName}</b></td>
+          <td>${r.customerName}</td>
+          <td><span class="rating-pill">★ ${r.rating}/5</span></td>
+          <td>${r.comment ?? ''}</td>
+          <td>${new Date(r.createdAt).toLocaleDateString('uk-UA')}</td>
+        </tr>`).join('');
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>
