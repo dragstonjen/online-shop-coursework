@@ -180,7 +180,7 @@ INSERT INTO dbo.Products (SKU, ProductName, CategoryID, BrandID, UnitPrice, Stoc
 
 -- Розширений демонстраційний асортимент для каталогу та посторінкової навігації
 INSERT INTO dbo.Products (SKU, ProductName, CategoryID, BrandID, UnitPrice, StockQuantity, WarrantyMonths) VALUES
-+('LAP-APP-001', N'MacBook Pro 14 M3 Pro', 1, 1, 5378.00, 12, 24),
+('LAP-APP-001', N'MacBook Pro 14 M3 Pro', 1, 1, 5378.00, 12, 24),
 ('LAP-APP-002', N'MacBook Air 15 M3', 1, 1, 6757.00, 19, 36),
 ('LAP-APP-004', N'MacBook Air 13 M2', 1, 1, 9515.00, 33, 24),
 ('LAP-APP-005', N'MacBook Pro 14 M2 Pro', 1, 1, 10894.00, 40, 36),
@@ -278,7 +278,9 @@ INSERT INTO dbo.Products (SKU, ProductName, CategoryID, BrandID, UnitPrice, Stoc
 ('NET-ASU-097', N'ZenWiFi XD6 Mesh', 6, 3, 31310.00, 11, 24),
 ('NET-ASU-098', N'RT-AX53U AX1800', 6, 3, 32473.00, 16, 36),
 ('NET-ASU-099', N'RP-AX58 Extender', 6, 3, 33636.00, 21, 12),
-('NET-ASU-100', N'GX-U1081 Switch', 6, 3, 34799.00, 26, 24);
+('NET-ASU-100', N'GX-U1081 Switch', 6, 3, 34799.00, 26, 24),
+('MON-ASU-012', N'ASUS ProArt Display PA279CRV 4K', 5, 3, 23999.00, 14, 36),
+('PER-LOG-999', N'Logitech Test Mouse', 5, 5, 4999.00, 10, 12);
 
 INSERT INTO dbo.ProductSpecs (ProductID, SpecName, SpecValue) VALUES
 (1, N'Процесор',         N'Intel Core Ultra 7 155H (16 ядер)'),
